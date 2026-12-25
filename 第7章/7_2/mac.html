@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button id="start">开始录音</button>
+  <p id="result"></p>
+
+  <script>
+    const startBtn = document.getElementById('start');
+    const resultDiv = document.getElementById('result');
+    
+    // 检查浏览器兼容性
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'zh-CN'; // 设置中文
+      
+      startBtn.onclick = () => {
+        resultDiv.innerHTML = "正在 listening...";
+        recognition.start();
+      };
+      
+      recognition.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        resultDiv.innerHTML = transcript;
+      };
+      
+      recognition.onerror = (event) => {
+        resultDiv.innerHTML = "错误: " + event.error;
+      };
+    } else {
+      resultDiv.innerHTML = "您的浏览器不支持语音识别功能，请使用Chrome浏览器";
+    }
+  </script>
+</body>
+</html>

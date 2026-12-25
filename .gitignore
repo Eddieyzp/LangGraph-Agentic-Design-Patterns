@@ -1,0 +1,16 @@
+.codeartsdoer
+.idea
+.jbeval
+*.pth
+*.jpg
+*.pyc
+*.txt
+/ch10/qlora实战/qlora/qlora_saver/*.bin
+*.csv
+/ch3/视频上色demo/gradio_cached_examples/12/output/1d3f4948dc6d27e6a155/*.mp4
+/ch3/视频上色demo/*.mp4
+/ch10/虚拟客服/*.png
+/ch4/QA4_2/dataset/*.json
+*.json
+*.jsonl
+/ch10/虚拟客服/lora_saver/lora_query_key_value/*.safetensors
